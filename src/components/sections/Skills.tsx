@@ -41,7 +41,7 @@ export function Skills() {
               >
                 {/* Header with icon rotate/bounce on card hover */}
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#6366F1]/20 to-[#22D3EE]/20 text-accent-secondary transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--accent-primary)]/20 to-[var(--accent-secondary)]/20 text-accent-secondary transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
                     <Icon className="h-6 w-6" />
                   </div>
                   <div>
@@ -74,7 +74,7 @@ export function Skills() {
                             delay: 0.1 + idx * 0.06,
                             ease: "easeOut",
                           }}
-                          className="h-full rounded-full bg-gradient-to-r from-[#6366F1] to-[#22D3EE]"
+                          className="h-full rounded-full bg-gradient-to-r from-[var(--accent-primary)] via-[var(--accent-secondary)] to-[var(--accent-gold)]"
                         />
                       </div>
                     </div>

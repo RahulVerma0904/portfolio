@@ -85,7 +85,7 @@ export function About() {
                     key={fact.label}
                     className="portfolio-card flex items-start gap-3.5 p-4"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6366F1]/15 to-[#22D3EE]/15 text-accent-secondary">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--accent-primary)]/20 to-[var(--accent-secondary)]/20 text-accent-gold">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>

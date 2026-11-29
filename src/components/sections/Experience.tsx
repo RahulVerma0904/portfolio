@@ -28,7 +28,7 @@ export function Experience() {
           className="portfolio-card mx-auto max-w-4xl p-6 sm:p-10"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#6366F1]/20 to-[#22D3EE]/20 text-accent-secondary">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--accent-primary)]/20 to-[var(--accent-secondary)]/20 text-accent-gold">
               <Briefcase className="h-6 w-6" />
             </div>
             <div>

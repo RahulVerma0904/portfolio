@@ -270,7 +270,7 @@ export function Contact() {
                   rel={card.external ? "noopener noreferrer" : undefined}
                   className="portfolio-card group flex items-center gap-4 p-4"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6366F1]/15 to-[#22D3EE]/15 text-accent-secondary transition-transform duration-200 group-hover:scale-110">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--accent-primary)]/20 to-[var(--accent-secondary)]/20 text-accent-secondary transition-transform duration-200 group-hover:scale-110">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
