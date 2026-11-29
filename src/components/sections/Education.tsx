@@ -22,7 +22,7 @@ export function Education() {
           {/* Vertical timeline line */}
           <div
             aria-hidden="true"
-            className="absolute bottom-4 left-5 top-4 w-[2px] bg-gradient-to-b from-[var(--accent-primary)] via-[var(--accent-secondary)] to-[var(--accent-gold)] sm:left-6"
+            className="absolute bottom-4 left-5 top-4 w-[2px] bg-gradient-to-b from-[var(--accent-primary)] via-[var(--accent-secondary)] to-border-subtle sm:left-6"
           />
 
           <div className="space-y-8">

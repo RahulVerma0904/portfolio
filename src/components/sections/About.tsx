@@ -34,7 +34,7 @@ export function About() {
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-[var(--accent-primary)] via-[var(--accent-secondary)] to-[var(--accent-gold)] opacity-60 blur-lg"
+                className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-[var(--accent-primary)] to-[var(--accent-secondary)] opacity-55 blur-lg"
               />
               <div className="relative flex h-72 w-72 flex-col items-center justify-center overflow-hidden rounded-3xl border border-border-subtle bg-bg-surface p-6 text-center shadow-xl sm:h-80 sm:w-80">
                 {personal.profileImage ? (

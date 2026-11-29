@@ -74,7 +74,7 @@ export function Skills() {
                             delay: 0.1 + idx * 0.06,
                             ease: "easeOut",
                           }}
-                          className="h-full rounded-full bg-gradient-to-r from-[var(--accent-primary)] via-[var(--accent-secondary)] to-[var(--accent-gold)]"
+                          className="h-full rounded-full bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)]"
                         />
                       </div>
                     </div>

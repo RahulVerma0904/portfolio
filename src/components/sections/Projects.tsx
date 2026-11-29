@@ -41,7 +41,7 @@ export function Projects() {
                         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-primary/15 text-accent-secondary">
                           <Clock className="h-5 w-5" />
                         </div>
-                        <span className="mt-3 rounded-full border border-accent-primary/30 bg-accent-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-secondary">
+                        <span className="mt-3 rounded-full border border-accent-gold/40 bg-accent-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-gold">
                           Coming Soon
                         </span>
                         {/* Skeleton lines */}

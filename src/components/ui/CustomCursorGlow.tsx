@@ -43,7 +43,7 @@ export function CustomCursorGlow() {
         x: smoothX,
         y: smoothY,
         background:
-          "radial-gradient(circle, rgba(45,212,191,0.38) 0%, rgba(59,130,246,0.22) 45%, rgba(251,191,36,0.12) 70%, transparent 80%)",
+          "radial-gradient(circle, rgba(45,212,191,0.34) 0%, rgba(59,130,246,0.2) 50%, transparent 75%)",
       }}
     />
   );
