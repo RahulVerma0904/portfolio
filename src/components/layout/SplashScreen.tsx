@@ -1,44 +1,82 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { TechText } from "@/components/ui/TechText";
 
 interface SplashScreenProps {
   onComplete: () => void;
 }
 
-const fullName = "RAHUL VERMA";
-
 export function SplashScreen({ onComplete }: SplashScreenProps) {
   const [visible, setVisible] = useState(true);
-  const [typedCount, setTypedCount] = useState(0);
-  const [showSubtitle, setShowSubtitle] = useState(false);
+  const touchStartYRef = useRef<number | null>(null);
+  const wheelAccumRef = useRef(0);
 
   const dismiss = useCallback(() => {
     setVisible(false);
   }, []);
 
-  // Auto-dismiss after 3 seconds
+  // Lock background scroll while the intro screen is active
   useEffect(() => {
-    const timer = setTimeout(dismiss, 3000);
-    return () => clearTimeout(timer);
-  }, [dismiss]);
+    if (!visible) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [visible]);
 
-  // Letter-by-letter typing effect
+  // Advance to the main webpage on scroll (wheel, touch swipe, or keyboard)
   useEffect(() => {
-    if (typedCount < fullName.length) {
-      const timer = setTimeout(() => {
-        setTypedCount((c) => c + 1);
-      }, 80);
-      return () => clearTimeout(timer);
-    } else {
-      // Show subtitle once typing completes
-      const timer = setTimeout(() => setShowSubtitle(true), 200);
-      return () => clearTimeout(timer);
-    }
-  }, [typedCount]);
+    if (!visible) return;
 
-  // Notify parent after exit animation completes
+    const handleWheel = (e: WheelEvent) => {
+      wheelAccumRef.current += Math.abs(e.deltaY);
+      if (Math.abs(e.deltaY) >= 12 || wheelAccumRef.current >= 24) {
+        dismiss();
+      }
+    };
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        touchStartYRef.current = e.touches[0].clientY;
+      }
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (touchStartYRef.current === null || e.touches.length === 0) return;
+      const deltaY = Math.abs(touchStartYRef.current - e.touches[0].clientY);
+      if (deltaY > 24) {
+        dismiss();
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === "ArrowDown" ||
+        e.key === "PageDown" ||
+        e.key === " " ||
+        e.key === "Enter"
+      ) {
+        e.preventDefault();
+        dismiss();
+      }
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: true });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: true });
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [visible, dismiss]);
+
   const handleExitComplete = useCallback(() => {
     onComplete();
   }, [onComplete]);
@@ -50,65 +88,41 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           key="splash"
           initial={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: "-100%" }}
-          transition={{ duration: 0.6, ease: "easeInOut" }}
-          onClick={dismiss}
-          className="fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-bg-primary"
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-bg-primary px-6"
         >
-          {/* Monogram */}
+          {/* Interactive Tech Text Wordmark */}
           <motion.div
-            initial={{ scale: 0.5, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="font-heading text-7xl font-bold text-accent sm:text-8xl"
+            className="flex flex-col items-center text-center"
           >
-            RV
+            <TechText
+              text="Rahul Verma"
+              className="font-heading text-[clamp(3.25rem,11vw,8.5rem)] font-bold tracking-[-0.03em] text-white"
+            />
           </motion.div>
 
-          {/* Typed Name */}
-          <div className="mt-6 h-10 overflow-hidden px-4">
-            <p
-              className="font-display whitespace-nowrap text-xl tracking-[0.2em] text-text-primary sm:text-2xl sm:tracking-[0.25em]"
-              style={{ fontFamily: "var(--font-playfair-display), Georgia, serif" }}
-            >
-              {fullName.slice(0, typedCount)}
-              <motion.span
-                animate={{ opacity: [1, 1, 0, 0] }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 0.8,
-                  times: [0, 0.49, 0.5, 1],
-                  ease: "linear",
-                }}
-                className="ml-0.5 inline-block w-0.5 bg-accent align-middle"
-                style={{ height: "1.2em" }}
-              />
-            </p>
-          </div>
-
-          {/* Subtitle */}
-          <div className="mt-3 h-8">
-            <AnimatePresence>
-              {showSubtitle && (
-                <motion.p
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="text-sm tracking-widest text-text-secondary sm:text-base"
-                >
-                  AI Engineer
-                </motion.p>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Skip Hint */}
-          <motion.p
-            animate={{ opacity: [0.4, 0.8, 0.4] }}
-            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-            className="absolute bottom-10 text-sm text-text-secondary"
+          {/* Scroll to enter cue */}
+          <motion.button
+            type="button"
+            onClick={dismiss}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4, duration: 0.6 }}
+            className="group absolute bottom-10 flex cursor-pointer flex-col items-center gap-2.5 text-text-secondary transition-colors hover:text-text-primary focus:outline-none"
+            aria-label="Scroll to enter portfolio"
           >
-            Click anywhere to skip
-          </motion.p>
+            <span className="text-xs uppercase tracking-[0.25em]">
+              Scroll to explore
+            </span>
+            <motion.span
+              animate={{ y: [0, 6, 0], opacity: [0.4, 1, 0.4] }}
+              transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+              className="block h-6 w-[1px] bg-gradient-to-b from-white/70 to-transparent"
+            />
+          </motion.button>
         </motion.div>
       )}
     </AnimatePresence>
