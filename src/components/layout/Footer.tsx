@@ -1,11 +1,19 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { SocialIcons } from "@/components/ui/SocialIcons";
 
 export function Footer() {
-  const year = new Date().getFullYear();
+  const [year, setYear] = useState(2026);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      setYear(new Date().getFullYear());
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });

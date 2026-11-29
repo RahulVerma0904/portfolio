@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Clock, ExternalLink, FolderGit2, Github } from "lucide-react";
+import { Clock, ExternalLink, FolderGit2 } from "lucide-react";
+import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { portfolioData } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -85,7 +86,7 @@ export function Projects() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-muted transition-colors hover:text-accent-secondary"
                         >
-                          <Github className="h-4 w-4" />
+                          <GitHubIcon className="h-4 w-4" />
                           Code
                         </a>
                       )}

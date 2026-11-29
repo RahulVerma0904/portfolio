@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Linkedin, Twitter } from "lucide-react";
+import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/ui/BrandIcons";
 import { portfolioData } from "@/data/portfolio";
 
 interface SocialIconsProps {
@@ -15,19 +15,19 @@ export function SocialIcons({ size = "md" }: SocialIconsProps) {
     {
       name: "GitHub",
       href: github,
-      icon: Github,
+      icon: GitHubIcon,
     },
     {
       name: "LinkedIn",
       href: linkedin,
-      icon: Linkedin,
+      icon: LinkedInIcon,
     },
     ...(twitter
       ? [
           {
             name: "Twitter / X",
             href: twitter,
-            icon: Twitter,
+            icon: XIcon,
           },
         ]
       : []),

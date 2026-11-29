@@ -223,7 +223,7 @@ export const portfolioData = {
       tags: ["React", "REST APIs", "Git"],
       status: "coming-soon",
     },
-  ] satisfies ProjectItem[],
+  ] as ProjectItem[],
 
   experience: {
     headline: "Looking for my first opportunity. Ready to learn, build, and contribute.",

@@ -4,13 +4,12 @@ import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
 import {
   CheckCircle2,
-  Github,
-  Linkedin,
   Mail,
   MapPin,
   Phone,
   Send,
 } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { portfolioData } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RippleButton } from "@/components/ui/RippleButton";
@@ -112,14 +111,14 @@ export function Contact() {
       label: "GitHub",
       value: "View GitHub Profile",
       href: contact.socials.github,
-      icon: Github,
+      icon: GitHubIcon,
       external: true,
     },
     {
       label: "LinkedIn",
       value: "Connect on LinkedIn",
       href: contact.socials.linkedin,
-      icon: Linkedin,
+      icon: LinkedInIcon,
       external: true,
     },
   ];
