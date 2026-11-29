@@ -25,7 +25,7 @@ export function SectionHeading({
       className={`mb-12 ${align === "left" ? "text-left" : "text-center"}`}
     >
       {eyebrow && (
-        <span className="inline-block rounded-full border border-accent-primary/30 bg-accent-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-accent-secondary">
+        <span className="inline-block rounded-full border border-accent-gold/35 bg-accent-gold/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-accent-gold">
           {eyebrow}
         </span>
       )}

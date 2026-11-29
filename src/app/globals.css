@@ -1,35 +1,37 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   DESIGN SYSTEM TOKENS (Dark Default + Light Theme Override)
+   DESIGN SYSTEM TOKENS — Classic Blue, Turquoise & Gold
    ============================================================================ */
 
 :root {
   /* Light Theme */
-  --bg-primary: #f8fafc;
-  --bg-secondary: #f1f5f9;
+  --bg-primary: #f4f8fc;
+  --bg-secondary: #ebf2fa;
   --bg-surface: #ffffff;
-  --border-subtle: #e2e8f0;
-  --text-primary: #0f172a;
+  --border-subtle: #cbd5e1;
+  --text-primary: #0b192c;
   --text-muted: #475569;
-  --accent-primary: #4f46e5;
-  --accent-secondary: #0891b2;
-  --accent-glow: rgba(79, 70, 229, 0.18);
-  --nav-bg: rgba(248, 250, 252, 0.82);
+  --accent-primary: #1d4ed8;   /* Classic Blue */
+  --accent-secondary: #0d9488; /* Turquoise */
+  --accent-gold: #d97706;      /* Classic Gold */
+  --accent-glow: rgba(13, 148, 136, 0.22);
+  --nav-bg: rgba(244, 248, 252, 0.85);
 }
 
 html.dark {
   /* Dark Theme (Default) */
-  --bg-primary: #0b1120;
-  --bg-secondary: #0f172a;
-  --bg-surface: #111827;
-  --border-subtle: #1f2937;
-  --text-primary: #f9fafb;
-  --text-muted: #9ca3af;
-  --accent-primary: #6366f1;
-  --accent-secondary: #22d3ee;
-  --accent-glow: rgba(99, 102, 241, 0.25);
-  --nav-bg: rgba(11, 17, 32, 0.8);
+  --bg-primary: #061326;       /* Deep Classic Navy */
+  --bg-secondary: #0b1d38;     /* Classic Blue Surface */
+  --bg-surface: #0f2647;       /* Elevated Classic Blue Card */
+  --border-subtle: #1e3a63;    /* Classic Blue Border */
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-primary: #3b82f6;   /* Classic Blue */
+  --accent-secondary: #2dd4bf; /* Turquoise */
+  --accent-gold: #fbbf24;      /* Classic Gold */
+  --accent-glow: rgba(45, 212, 191, 0.24);
+  --nav-bg: rgba(6, 19, 38, 0.82);
 }
 
 @theme inline {
@@ -41,6 +43,7 @@ html.dark {
   --color-text-muted: var(--text-muted);
   --color-accent-primary: var(--accent-primary);
   --color-accent-secondary: var(--accent-secondary);
+  --color-accent-gold: var(--accent-gold);
   --font-heading: var(--font-space-grotesk);
   --font-body: var(--font-inter);
 }
@@ -66,7 +69,7 @@ body {
 
 /* Accessible focus-visible ring */
 :focus-visible {
-  outline: 2px solid var(--accent-secondary);
+  outline: 2px solid var(--accent-gold);
   outline-offset: 3px;
 }
 
@@ -85,7 +88,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: var(--accent-secondary);
 }
 
 /* ============================================================================
@@ -93,7 +96,12 @@ body {
    ============================================================================ */
 
 .gradient-text {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  background: linear-gradient(
+    135deg,
+    var(--accent-primary) 0%,
+    var(--accent-secondary) 55%,
+    var(--accent-gold) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -115,7 +123,7 @@ body {
   box-shadow: 0 12px 28px -6px var(--accent-glow);
 }
 
-/* Card hover lift & accent border glow */
+/* Card hover lift & turquoise/gold accent border glow */
 .portfolio-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -128,7 +136,7 @@ body {
 
 .portfolio-card:hover {
   transform: translateY(-4px) scale(1.02);
-  border-color: rgba(99, 102, 241, 0.55);
+  border-color: rgba(45, 212, 191, 0.55);
   box-shadow: 0 16px 36px -12px var(--accent-glow);
 }
 
@@ -155,8 +163,8 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(99, 102, 241, 0.14),
-    rgba(34, 211, 238, 0.14),
+    rgba(45, 212, 191, 0.14),
+    rgba(251, 191, 36, 0.14),
     transparent
   );
   animation: shimmer 2.2s infinite;

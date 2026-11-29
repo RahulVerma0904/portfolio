@@ -34,7 +34,7 @@ export function About() {
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-[#6366F1] to-[#22D3EE] opacity-55 blur-lg"
+                className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-[var(--accent-primary)] via-[var(--accent-secondary)] to-[var(--accent-gold)] opacity-60 blur-lg"
               />
               <div className="relative flex h-72 w-72 flex-col items-center justify-center overflow-hidden rounded-3xl border border-border-subtle bg-bg-surface p-6 text-center shadow-xl sm:h-80 sm:w-80">
                 {personal.profileImage ? (
@@ -46,7 +46,7 @@ export function About() {
                   />
                 ) : (
                   <>
-                    <div className="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[#6366F1]/20 to-[#22D3EE]/20 text-accent-secondary ring-1 ring-accent-primary/40">
+                    <div className="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[var(--accent-primary)]/20 to-[var(--accent-secondary)]/20 text-accent-secondary ring-1 ring-accent-gold/40">
                       <User className="h-12 w-12" />
                     </div>
                     <p className="mt-4 font-heading text-lg font-semibold text-text-primary">

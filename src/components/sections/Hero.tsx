@@ -74,12 +74,17 @@ export function Hero() {
         <motion.div
           animate={{ x: [0, 30, 0], y: [0, -24, 0] }}
           transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -left-24 top-12 h-80 w-80 rounded-full bg-[#6366F1]/15 blur-3xl"
+          className="absolute -left-24 top-12 h-80 w-80 rounded-full bg-[#2563EB]/20 blur-3xl"
         />
         <motion.div
           animate={{ x: [0, -28, 0], y: [0, 26, 0] }}
           transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -right-24 bottom-12 h-96 w-96 rounded-full bg-[#22D3EE]/12 blur-3xl"
+          className="absolute -right-24 bottom-12 h-96 w-96 rounded-full bg-[#2DD4BF]/15 blur-3xl"
+        />
+        <motion.div
+          animate={{ x: [0, 18, 0], y: [0, 18, 0] }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-[#FBBF24]/10 blur-3xl"
         />
       </div>
 

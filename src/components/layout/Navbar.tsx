@@ -81,7 +81,7 @@ export function Navbar({ activeSection }: NavbarProps) {
                     <motion.span
                       layoutId="nav-active-underline"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-gradient-to-r from-[#6366F1] to-[#22D3EE]"
+                      className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-gradient-to-r from-[var(--accent-primary)] via-[var(--accent-secondary)] to-[var(--accent-gold)]"
                     />
                   )}
                 </a>
