@@ -44,8 +44,8 @@ export interface ProjectItem {
 
 export const portfolioData = {
   personal: {
-    name: "[YOUR FULL NAME]",
-    initials: "YN",
+    name: "RAHUL KUMAR VERMA",
+    initials: "RV",
     title: "Aspiring Full Stack Developer | B.Tech CSE Final-Year Student",
     greeting: "Hi, I'm",
     typingRoles: [
@@ -57,8 +57,8 @@ export const portfolioData = {
       "Final-year Computer Science & Engineering student at BBD University, Lucknow, building clean, responsive web applications and eager to contribute to a fast-paced engineering team.",
     statusBadge: "Open to Internships",
     location: "Lucknow, Uttar Pradesh, India",
-    resumeUrl: "[LINK]", // e.g., "/resume.pdf" placed inside /public/resume.pdf
-    profileImage: "", // Optional: place "/profile.jpg" in /public and set path here
+    resumeUrl: "#", // Add your PDF path in /public/resume.pdf when ready
+    profileImage: "/profile.jpg",
     about: {
       paragraphs: [
         "I am a final-year B.Tech Computer Science & Engineering student at Babu Banarasi Das (BBD) University in Lucknow. My curiosity for how websites work turned into a focused passion for full-stack web development—crafting intuitive interfaces on the frontend and reliable APIs on the backend.",
@@ -74,8 +74,8 @@ export const portfolioData = {
   },
 
   contact: {
-    email: "[YOUR EMAIL]", // e.g., "yourname@example.com"
-    phone: "[YOUR PHONE]", // e.g., "+91 98765 43210"
+    email: "rahul.verma@example.com",
+    phone: "+91 9598543661",
     location: "Lucknow, Uttar Pradesh, India",
     /**
      * Replace with your Formspree endpoint (e.g. "https://formspree.io/f/yourFormId")
@@ -83,9 +83,9 @@ export const portfolioData = {
      */
     formspreeEndpoint: "",
     socials: {
-      github: "[URL]", // e.g., "https://github.com/yourusername"
-      linkedin: "[URL]", // e.g., "https://linkedin.com/in/yourusername"
-      twitter: "[URL]", // Optional: e.g., "https://x.com/yourusername" (set to "" to hide)
+      github: "https://github.com/RahulVerma0904",
+      linkedin: "[URL]", // Add your LinkedIn URL when ready
+      instagram: "https://instagram.com/rahulverma_09",
     },
   },
 
@@ -166,7 +166,7 @@ export const portfolioData = {
       degree: "B.Tech in Computer Science & Engineering",
       institution: "Babu Banarasi Das (BBD) University",
       location: "Lucknow, Uttar Pradesh, India",
-      period: "4th Year · Expected Graduation [YEAR]",
+      period: "4th Year · Expected Graduation 2026",
       status: "Currently Pursuing",
       isCurrent: true,
       highlights: [
@@ -177,25 +177,23 @@ export const portfolioData = {
     {
       id: "class-12",
       degree: "Class XII (Senior Secondary)",
-      institution: "[YOUR 12TH SCHOOL NAME]",
-      location: "[CITY, STATE]",
-      period: "[YEAR]",
+      institution: "RAMPUS (Ratna Memorial Public School)",
+      location: "Gorakhpur, Uttar Pradesh",
+      period: "Passed Out 2022",
       status: "Completed",
       highlights: [
         "Science & Mathematics stream (PCM).",
-        "Percentage / CGPA: [SCORE]",
       ],
     },
     {
       id: "class-10",
       degree: "Class X (Secondary)",
-      institution: "[YOUR 10TH SCHOOL NAME]",
-      location: "[CITY, STATE]",
-      period: "[YEAR]",
+      institution: "DIVINE PUBLIC SCHOOL",
+      location: "Gorakhpur, Uttar Pradesh",
+      period: "Passed Out 2020",
       status: "Completed",
       highlights: [
         "Built early interest in computers and logical reasoning.",
-        "Percentage / CGPA: [SCORE]",
       ],
     },
   ] satisfies EducationItem[],

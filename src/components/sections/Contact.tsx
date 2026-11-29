@@ -9,7 +9,7 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { portfolioData } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RippleButton } from "@/components/ui/RippleButton";
@@ -109,7 +109,7 @@ export function Contact() {
     },
     {
       label: "GitHub",
-      value: "View GitHub Profile",
+      value: "github.com/RahulVerma0904",
       href: contact.socials.github,
       icon: GitHubIcon,
       external: true,
@@ -119,6 +119,13 @@ export function Contact() {
       value: "Connect on LinkedIn",
       href: contact.socials.linkedin,
       icon: LinkedInIcon,
+      external: true,
+    },
+    {
+      label: "Instagram",
+      value: "@rahulverma_09",
+      href: contact.socials.instagram,
+      icon: InstagramIcon,
       external: true,
     },
   ];

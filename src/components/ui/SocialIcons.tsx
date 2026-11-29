@@ -1,6 +1,6 @@
 "use client";
 
-import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/ui/BrandIcons";
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { portfolioData } from "@/data/portfolio";
 
 interface SocialIconsProps {
@@ -9,7 +9,7 @@ interface SocialIconsProps {
 
 /** Social icon links with scale-up, color shift, and hover tooltips */
 export function SocialIcons({ size = "md" }: SocialIconsProps) {
-  const { github, linkedin, twitter } = portfolioData.contact.socials;
+  const { github, linkedin, instagram } = portfolioData.contact.socials;
 
   const items = [
     {
@@ -22,12 +22,12 @@ export function SocialIcons({ size = "md" }: SocialIconsProps) {
       href: linkedin,
       icon: LinkedInIcon,
     },
-    ...(twitter
+    ...(instagram
       ? [
           {
-            name: "Twitter / X",
-            href: twitter,
-            icon: XIcon,
+            name: "Instagram",
+            href: instagram,
+            icon: InstagramIcon,
           },
         ]
       : []),
