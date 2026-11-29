@@ -1,132 +1,74 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { experiences } from "@/data/experience";
+import { Briefcase, CheckCircle2 } from "lucide-react";
+import { portfolioData } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
+
+const { experience } = portfolioData;
 
 export function Experience() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const lineRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const section = sectionRef.current;
-    const line = lineRef.current;
-    if (!section || !line) return;
-
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReduced) {
-      line.style.height = "100%";
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        line,
-        { height: "0%" },
-        {
-          height: "100%",
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top center",
-            end: "bottom center",
-            scrub: true,
-          },
-        }
-      );
-    }, section);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
       id="experience"
-      ref={sectionRef}
-      className="relative bg-bg-primary py-24 px-6"
+      className="bg-bg-secondary/50 py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          title="Professional Experience"
-          subtitle="Roles across AI automation, web engineering, and university robotics leadership."
-          align="center"
+          eyebrow="Experience"
+          title="Internship Readiness"
+          subtitle="Focused on learning fast, collaborating well, and delivering clean code."
         />
 
-        <div className="relative mt-16">
-          {/* Static track line */}
-          <div className="absolute top-0 bottom-0 left-4 w-px bg-border-subtle md:left-1/2 md:-translate-x-1/2" />
-
-          {/* Animated draw line */}
-          <div
-            ref={lineRef}
-            className="absolute top-0 left-4 w-px bg-gradient-to-b from-accent/40 via-accent to-accent/40 shadow-[0_0_12px_rgba(0,229,255,0.4)] md:left-1/2 md:-translate-x-1/2"
-            style={{ height: "0%" }}
-          />
-
-          <div className="flex flex-col gap-12">
-            {experiences.map((exp, index) => {
-              const isLeft = index % 2 === 0;
-
-              return (
-                <motion.div
-                  key={exp.id}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.55, delay: index * 0.08 }}
-                  className={`relative flex items-start pl-12 md:pl-0 ${
-                    isLeft ? "md:justify-start" : "md:justify-end"
-                  }`}
-                >
-                  {/* Timeline node */}
-                  <div
-                    className="absolute top-6 left-4 z-10 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-accent bg-bg-primary shadow-[0_0_14px_rgba(0,229,255,0.6)] md:left-1/2"
-                    aria-hidden="true"
-                  />
-
-                  <div
-                    className={`w-full md:w-[calc(50%-2.5rem)] ${
-                      isLeft ? "md:pr-2" : "md:pl-2"
-                    }`}
-                  >
-                    <Card hover className="max-w-md p-6">
-                      <span className="font-mono text-sm text-accent">
-                        {exp.period}
-                      </span>
-                      <h3 className="mt-1 font-heading text-xl font-bold text-text-primary">
-                        {exp.role}
-                      </h3>
-                      <p className="text-sm font-medium text-text-secondary">
-                        {exp.company}
-                      </p>
-                      <p className="mt-3 font-body text-sm leading-relaxed text-text-secondary">
-                        {exp.description}
-                      </p>
-
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {exp.highlights.map((highlight) => (
-                          <Badge key={highlight} variant="outline">
-                            {highlight}
-                          </Badge>
-                        ))}
-                      </div>
-                    </Card>
-                  </div>
-                </motion.div>
-              );
-            })}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="portfolio-card mx-auto max-w-4xl p-6 sm:p-10"
+        >
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#6366F1]/20 to-[#22D3EE]/20 text-accent-secondary">
+              <Briefcase className="h-6 w-6" />
+            </div>
+            <div>
+              <h3 className="font-heading text-xl font-bold text-text-primary sm:text-2xl">
+                {experience.headline}
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-text-muted">
+                {experience.subtext}
+              </p>
+            </div>
           </div>
-        </div>
+
+          {/* What I Bring Grid */}
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {experience.strengths.map((item, idx) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{
+                  duration: 0.4,
+                  delay: 0.1 + idx * 0.06,
+                  ease: "easeOut",
+                }}
+                className="rounded-2xl border border-border-subtle bg-bg-secondary/60 p-4 transition-colors duration-200 hover:border-accent-primary/40"
+              >
+                <div className="flex items-center gap-2.5">
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-accent-secondary" />
+                  <h4 className="font-heading text-base font-semibold text-text-primary">
+                    {item.title}
+                  </h4>
+                </div>
+                <p className="mt-1.5 pl-7 text-sm leading-relaxed text-text-muted">
+                  {item.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

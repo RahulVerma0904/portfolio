@@ -1,81 +1,285 @@
 "use client";
 
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
-import { personal } from "@/data/personal";
-import { Button } from "@/components/ui/Button";
+import {
+  CheckCircle2,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+} from "lucide-react";
+import { portfolioData } from "@/data/portfolio";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { RippleButton } from "@/components/ui/RippleButton";
+
+const { contact } = portfolioData;
+
+interface FormErrors {
+  name?: string;
+  email?: string;
+  message?: string;
+}
 
 export function Contact() {
-  const [copied, setCopied] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorBanner, setErrorBanner] = useState("");
 
-  const handleCopyEmail = async () => {
+  const validate = (): FormErrors => {
+    const next: FormErrors = {};
+    if (!name.trim()) next.name = "Please enter your name.";
+    if (!email.trim()) {
+      next.email = "Please enter your email address.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      next.email = "Please enter a valid email address.";
+    }
+    if (!message.trim() || message.trim().length < 10) {
+      next.message = "Please enter a message (at least 10 characters).";
+    }
+    return next;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    const validationErrors = validate();
+    setErrors(validationErrors);
+    setErrorBanner("");
+
+    if (Object.keys(validationErrors).length > 0) return;
+
+    setStatus("submitting");
+
     try {
-      await navigator.clipboard.writeText(personal.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback: open mailto if clipboard is unavailable
-      window.location.href = `mailto:${personal.email}`;
+      if (contact.formspreeEndpoint) {
+        const res = await fetch(contact.formspreeEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ name, email, message }),
+        });
+
+        if (!res.ok) {
+          throw new Error("Failed to send message. Please try again.");
+        }
+      } else {
+        // Demo mode when Formspree endpoint is not yet configured
+        await new Promise((resolve) => setTimeout(resolve, 600));
+      }
+
+      setStatus("success");
+      setName("");
+      setEmail("");
+      setMessage("");
+    } catch (err) {
+      setStatus("error");
+      setErrorBanner(
+        err instanceof Error ? err.message : "Something went wrong. Please email me directly."
+      );
     }
   };
 
+  const contactCards = [
+    {
+      label: "Email",
+      value: contact.email,
+      href: `mailto:${contact.email}`,
+      icon: Mail,
+      external: false,
+    },
+    {
+      label: "Phone",
+      value: contact.phone,
+      href: `tel:${contact.phone.replace(/\s+/g, "")}`,
+      icon: Phone,
+      external: false,
+    },
+    {
+      label: "Location",
+      value: contact.location,
+      href: "https://maps.google.com/?q=Lucknow,Uttar+Pradesh,India",
+      icon: MapPin,
+      external: true,
+    },
+    {
+      label: "GitHub",
+      value: "View GitHub Profile",
+      href: contact.socials.github,
+      icon: Github,
+      external: true,
+    },
+    {
+      label: "LinkedIn",
+      value: "Connect on LinkedIn",
+      href: contact.socials.linkedin,
+      icon: Linkedin,
+      external: true,
+    },
+  ];
+
   return (
-    <section id="contact" className="relative bg-bg-primary py-24 px-6">
-      <div className="mx-auto max-w-4xl text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col items-center gap-6"
-        >
-          <h2 className="font-heading text-5xl font-bold text-text-primary md:text-7xl">
-            {personal.contact.heading}
-          </h2>
+    <section id="contact" className="py-20 sm:py-24">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Get In Touch"
+          title="Let's Connect"
+          subtitle="Looking for a Full Stack Developer intern? Feel free to reach out via the form or any of the channels below."
+        />
 
-          <p className="mx-auto max-w-2xl font-body text-lg leading-relaxed text-text-secondary">
-            {personal.contact.copy}
-          </p>
+        <div className="grid gap-8 lg:grid-cols-12">
+          {/* Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="portfolio-card p-6 sm:p-8 lg:col-span-7"
+          >
+            {status === "success" ? (
+              <div className="flex min-h-[320px] flex-col items-center justify-center text-center">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+                  <CheckCircle2 className="h-8 w-8" />
+                </div>
+                <h3 className="mt-4 font-heading text-2xl font-bold text-text-primary">
+                  Message Sent!
+                </h3>
+                <p className="mt-2 max-w-md text-sm text-text-muted">
+                  Thank you for reaching out. I&apos;ll get back to you as soon as possible.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  className="mt-6 cursor-pointer rounded-xl border border-border-subtle px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:border-accent-primary"
+                >
+                  Send another message
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-1.5 block text-sm font-medium text-text-primary"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your name"
+                    aria-invalid={Boolean(errors.name)}
+                    className="w-full rounded-xl border border-border-subtle bg-bg-secondary/70 px-4 py-3 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-accent-primary focus:outline-none"
+                  />
+                  {errors.name && (
+                    <p className="mt-1.5 text-xs text-rose-400">{errors.name}</p>
+                  )}
+                </div>
 
-          <div className="mt-4 flex flex-wrap justify-center gap-4">
-            <Button variant="primary" href={`mailto:${personal.email}`}>
-              Get In Touch
-            </Button>
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-1.5 block text-sm font-medium text-text-primary"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    aria-invalid={Boolean(errors.email)}
+                    className="w-full rounded-xl border border-border-subtle bg-bg-secondary/70 px-4 py-3 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-accent-primary focus:outline-none"
+                  />
+                  {errors.email && (
+                    <p className="mt-1.5 text-xs text-rose-400">{errors.email}</p>
+                  )}
+                </div>
 
-            <Button
-              variant="secondary"
-              href={personal.contact.resumePath}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Review Resume
-            </Button>
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="mb-1.5 block text-sm font-medium text-text-primary"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={4}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Tell me about the internship opportunity or project..."
+                    aria-invalid={Boolean(errors.message)}
+                    className="w-full resize-none rounded-xl border border-border-subtle bg-bg-secondary/70 px-4 py-3 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-accent-primary focus:outline-none"
+                  />
+                  {errors.message && (
+                    <p className="mt-1.5 text-xs text-rose-400">{errors.message}</p>
+                  )}
+                </div>
 
-            <Button
-              variant="ghost"
-              href={personal.contact.resumePath}
-              download="Abdalla-Elsiddig-Resume.pdf"
-            >
-              Download Resume
-            </Button>
-          </div>
+                {status === "error" && errorBanner && (
+                  <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-400">
+                    {errorBanner}
+                  </p>
+                )}
 
-          <div className="relative mt-4">
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="cursor-pointer font-mono text-lg text-accent transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              {personal.email}
-            </button>
-
-            {copied && (
-              <span className="ml-3 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
-                Copied!
-              </span>
+                <RippleButton
+                  type="submit"
+                  variant="primary"
+                  className="w-full sm:w-auto"
+                >
+                  <span>
+                    {status === "submitting" ? "Sending..." : "Send Message"}
+                  </span>
+                  <Send className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </RippleButton>
+              </form>
             )}
-          </div>
-        </motion.div>
+          </motion.div>
+
+          {/* Clickable Contact Cards */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
+            className="flex flex-col gap-3.5 lg:col-span-5"
+          >
+            {contactCards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <a
+                  key={card.label}
+                  href={card.href}
+                  target={card.external ? "_blank" : undefined}
+                  rel={card.external ? "noopener noreferrer" : undefined}
+                  className="portfolio-card group flex items-center gap-4 p-4"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6366F1]/15 to-[#22D3EE]/15 text-accent-secondary transition-transform duration-200 group-hover:scale-110">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
+                      {card.label}
+                    </p>
+                    <p className="truncate font-heading text-sm font-semibold text-text-primary sm:text-base">
+                      {card.value}
+                    </p>
+                  </div>
+                </a>
+              );
+            })}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

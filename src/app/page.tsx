@@ -1,55 +1,47 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { navItems } from "@/data/navigation";
+import { useMemo } from "react";
+import { MotionConfig } from "framer-motion";
+import { portfolioData } from "@/data/portfolio";
 import { useActiveSection } from "@/hooks/useActiveSection";
-import { SplashScreen } from "@/components/layout/SplashScreen";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { CustomCursorGlow } from "@/components/ui/CustomCursorGlow";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { CustomCursor } from "@/components/ui/CustomCursor";
-import { ChatWidget } from "@/components/ui/ChatWidget";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
-import { Projects } from "@/components/sections/Projects";
-import { Automations } from "@/components/sections/Automations";
 import { Skills } from "@/components/sections/Skills";
-import { Services } from "@/components/sections/Services";
-import { Certificates } from "@/components/sections/Certificates";
+import { Education } from "@/components/sections/Education";
+import { Projects } from "@/components/sections/Projects";
 import { Experience } from "@/components/sections/Experience";
 import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
-  const [showSplash, setShowSplash] = useState(true);
-
   const sectionIds = useMemo(
-    () => navItems.map((item) => item.href.replace("#", "")),
+    () => portfolioData.navLinks.map((link) => link.href.replace("#", "")),
     []
   );
   const activeSection = useActiveSection(sectionIds);
 
   return (
-    <>
-      {showSplash && (
-        <SplashScreen onComplete={() => setShowSplash(false)} />
-      )}
-
-      <CustomCursor />
+    <MotionConfig reducedMotion="user">
+      <ScrollProgress />
+      <CustomCursorGlow />
       <Navbar activeSection={activeSection} />
 
-      <main className="relative overflow-x-clip">
+      <main className="relative z-10 overflow-x-clip">
         <Hero />
         <About />
-        <Projects />
-        <Automations />
         <Skills />
-        <Services />
-        <Certificates />
+        <Education />
+        <Projects />
         <Experience />
         <Contact />
       </main>
 
       <Footer />
-      <ChatWidget />
-    </>
+      <BackToTop />
+    </MotionConfig>
   );
 }
