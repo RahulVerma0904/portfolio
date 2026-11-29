@@ -1,219 +1,162 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { personal } from "@/data/personal";
-import { CountUp } from "@/components/ui/CountUp";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowRight, Download } from "lucide-react";
+import { portfolioData } from "@/data/portfolio";
+import { RippleButton } from "@/components/ui/RippleButton";
+import { SocialIcons } from "@/components/ui/SocialIcons";
 
-const charVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: (i: number) => ({
+const { personal } = portfolioData;
+
+/** Smoothly cycles through roles with a realistic typing & deleting cadence */
+function TypingRole({ roles }: { roles: readonly string[] }) {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = roles[roleIndex];
+    let timeout: ReturnType<typeof setTimeout>;
+
+    if (!isDeleting && charIndex < current.length) {
+      timeout = setTimeout(() => setCharIndex((c) => c + 1), 70);
+    } else if (!isDeleting && charIndex === current.length) {
+      timeout = setTimeout(() => setIsDeleting(true), 1800);
+    } else if (isDeleting && charIndex > 0) {
+      timeout = setTimeout(() => setCharIndex((c) => c - 1), 40);
+    } else {
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setRoleIndex((i) => (i + 1) % roles.length);
+      }, 250);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [charIndex, isDeleting, roleIndex, roles]);
+
+  return (
+    <span className="inline-flex items-center font-heading text-xl font-semibold text-accent-secondary sm:text-2xl">
+      <span>{roles[roleIndex].slice(0, charIndex)}</span>
+      <span
+        aria-hidden="true"
+        className="ml-1 inline-block h-6 w-[2px] animate-pulse bg-accent-secondary"
+      />
+    </span>
+  );
+}
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
     opacity: 1,
-    y: 0,
-    transition: { delay: 0.3 + i * 0.035, duration: 0.5, ease: "easeOut" as const },
-  }),
+    transition: { staggerChildren: 0.1, delayChildren: 0.05 },
+  },
 };
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (delay: number) => ({
+const itemVariants = {
+  hidden: { opacity: 0, y: 22 },
+  visible: {
     opacity: 1,
     y: 0,
-    transition: { delay, duration: 0.6, ease: "easeOut" as const },
-  }),
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
+  },
 };
 
 export function Hero() {
-  const [imgError, setImgError] = useState(false);
-  const { scrollY } = useScroll();
-  const parallaxY = useTransform(scrollY, [0, 600], [0, -80]);
-
-  const nameChars = personal.name.split("");
-  const nameAnimDuration = 0.3 + nameChars.length * 0.035 + 0.5;
-
   return (
     <section
-      id="home"
-      className="relative min-h-screen overflow-hidden bg-bg-primary"
+      id="hero"
+      className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden py-20 sm:py-28"
     >
-      {/* ── Grid background ── */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
-
-      {/* ── Ambient glow ── */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-accent/5 blur-[160px]" />
-
-      {/* ── Content ── */}
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-6 py-24 lg:grid lg:grid-cols-2 lg:gap-16">
-        {/* ── Left column ── */}
-        <div className="flex flex-col gap-8">
-          {/* Eyebrow */}
-          <motion.div
-            className="flex items-center gap-3"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.1}
-          >
-            <span className="h-px w-8 bg-accent" />
-            <span className="font-heading text-sm uppercase tracking-widest text-accent">
-              {personal.title}
-            </span>
-          </motion.div>
-
-          {/* Name – character split reveal */}
-          <h1
-            className="font-display whitespace-nowrap text-3xl font-bold uppercase tracking-tight text-text-primary sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl"
-            style={{ fontFamily: "var(--font-playfair-display), Georgia, serif" }}
-          >
-            {nameChars.map((char, i) => (
-              <motion.span
-                key={i}
-                className="inline-block"
-                variants={charVariants}
-                initial="hidden"
-                animate="visible"
-                custom={i}
-              >
-                {char === " " ? "\u00A0" : char}
-              </motion.span>
-            ))}
-          </h1>
-
-          {/* Subtitle */}
-          <motion.p
-            className="font-heading text-xl text-text-secondary md:text-2xl"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={nameAnimDuration + 0.1}
-          >
-            {personal.subtitle}
-          </motion.p>
-
-          {/* Stat chips */}
-          <motion.div
-            className="flex flex-wrap gap-3"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={nameAnimDuration + 0.3}
-          >
-            {personal.stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="flex items-center gap-2 rounded-full border border-border-subtle bg-bg-card/60 px-4 py-2 backdrop-blur-sm"
-              >
-                <span className="font-heading text-lg font-semibold text-accent">
-                  <CountUp end={stat.value} />
-                </span>
-                <span className="text-sm text-text-secondary">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </motion.div>
-
-          {/* Highlight badges */}
-          <motion.div
-            className="flex flex-wrap gap-3"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={nameAnimDuration + 0.5}
-          >
-            <Badge variant="accent">Now: {personal.currentRole}</Badge>
-            <Badge variant="accent">{personal.heroHighlight}</Badge>
-          </motion.div>
-
-          {/* CTA buttons */}
-          <motion.div
-            className="flex flex-wrap gap-4"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={nameAnimDuration + 0.7}
-          >
-            <Button variant="primary" href="#contact">
-              Book a call
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() =>
-                window.dispatchEvent(new CustomEvent("open-chat"))
-              }
-            >
-              Ask my AI
-            </Button>
-          </motion.div>
-        </div>
-
-        {/* ── Right column (desktop) ── */}
+      {/* Subtle Animated Gradient & Floating Shapes Background */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div
-          className="mt-16 hidden items-center justify-center lg:mt-0 lg:flex"
-          style={{ y: parallaxY }}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          custom={nameAnimDuration + 0.4}
-        >
-          <div className="relative">
-            {/* Glow ring */}
-            <div className="absolute -inset-3 rounded-2xl bg-accent/10 blur-2xl" />
-
-            <div className="relative h-[500px] w-[500px] overflow-hidden rounded-2xl border border-accent/20">
-              {imgError ? (
-                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-accent/20 to-bg-card">
-                  <span className="font-heading text-6xl font-bold text-accent/60">
-                    RV
-                  </span>
-                </div>
-              ) : (
-                <Image
-                  src="/profile.png"
-                  alt={personal.fullName}
-                  width={500}
-                  height={500}
-                  priority
-                  className="h-full w-full object-cover"
-                  onError={() => setImgError(true)}
-                />
-              )}
-            </div>
-          </div>
-        </motion.div>
+          animate={{ x: [0, 30, 0], y: [0, -24, 0] }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -left-24 top-12 h-80 w-80 rounded-full bg-[#6366F1]/15 blur-3xl"
+        />
+        <motion.div
+          animate={{ x: [0, -28, 0], y: [0, 26, 0] }}
+          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -right-24 bottom-12 h-96 w-96 rounded-full bg-[#22D3EE]/12 blur-3xl"
+        />
       </div>
 
-      {/* ── Scroll indicator ── */}
       <motion.div
-        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8"
       >
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          className="text-text-secondary"
+        {/* Status Badge */}
+        <motion.div variants={itemVariants} className="mb-6 inline-flex">
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-emerald-400">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            </span>
+            {personal.statusBadge}
+          </span>
+        </motion.div>
+
+        {/* Greeting & Name */}
+        <motion.p
+          variants={itemVariants}
+          className="text-base font-medium text-text-muted sm:text-lg"
         >
-          <path
-            d="M6 9l6 6 6-6"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+          {personal.greeting}
+        </motion.p>
+
+        <motion.h1
+          variants={itemVariants}
+          className="mt-2 font-heading text-4xl font-bold tracking-tight text-text-primary sm:text-6xl lg:text-7xl"
+        >
+          <span className="gradient-text">{personal.name}</span>
+        </motion.h1>
+
+        {/* Typing Role */}
+        <motion.div variants={itemVariants} className="mt-4 min-h-[2.25rem]">
+          <TypingRole roles={personal.typingRoles} />
+        </motion.div>
+
+        {/* Short Pitch */}
+        <motion.p
+          variants={itemVariants}
+          className="mt-5 max-w-2xl text-base leading-relaxed text-text-muted sm:text-lg"
+        >
+          {personal.pitch}
+        </motion.p>
+
+        {/* Action Buttons */}
+        <motion.div
+          variants={itemVariants}
+          className="mt-8 flex flex-wrap items-center gap-4"
+        >
+          <RippleButton href="#contact" variant="primary">
+            <span>Hire Me / Contact</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </RippleButton>
+
+          <RippleButton
+            href={personal.resumeUrl}
+            download
+            variant="secondary"
+            ariaLabel="Download Resume PDF"
+          >
+            <Download className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" />
+            <span>Download Resume</span>
+          </RippleButton>
+        </motion.div>
+
+        {/* Social Icons */}
+        <motion.div variants={itemVariants} className="mt-10 flex items-center gap-4">
+          <span className="text-xs font-medium uppercase tracking-widest text-text-muted">
+            Connect
+          </span>
+          <div className="h-[1px] w-8 bg-border-subtle" />
+          <SocialIcons />
+        </motion.div>
       </motion.div>
     </section>
   );

@@ -1,70 +1,100 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { skillGroups } from "@/data/skills";
+import { Cpu, Database, Layout, Server, Wrench } from "lucide-react";
+import { portfolioData, SkillGroup } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Card } from "@/components/ui/Card";
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.12, duration: 0.5, ease: "easeOut" as const },
-  }),
-};
-
-const chipVariants = {
-  hidden: { opacity: 0, scale: 0.9 },
-  visible: (i: number) => ({
-    opacity: 1,
-    scale: 1,
-    transition: { delay: 0.15 + i * 0.05, duration: 0.35 },
-  }),
+const iconMap: Record<SkillGroup["iconName"], typeof Layout> = {
+  layout: Layout,
+  server: Server,
+  database: Database,
+  wrench: Wrench,
+  cpu: Cpu,
 };
 
 export function Skills() {
   return (
-    <section id="skills" className="relative bg-bg-primary py-24 px-6">
-      <div className="mx-auto max-w-7xl">
+    <section id="skills" className="py-20 sm:py-24">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          title="Technical Skills"
-          subtitle="Core languages, robotics protocols, and AI/computer vision frameworks."
+          eyebrow="Technical Skills"
+          title="Tools & Technologies I Work With"
+          subtitle="A balanced stack spanning frontend, backend, databases, developer tools, and core CS fundamentals."
         />
 
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {skillGroups.map((group, groupIdx) => (
-            <motion.div
-              key={group.category}
-              variants={cardVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-40px" }}
-              custom={groupIdx}
-            >
-              <Card hover className="h-full p-6">
-                <h3 className="mb-5 font-heading text-sm uppercase tracking-widest text-accent">
-                  {group.category}
-                </h3>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {portfolioData.skillGroups.map((group, groupIdx) => {
+            const Icon = iconMap[group.iconName];
+            return (
+              <motion.div
+                key={group.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.45,
+                  delay: groupIdx * 0.06,
+                  ease: "easeOut",
+                }}
+                className="portfolio-card group flex flex-col p-6"
+              >
+                {/* Header with icon rotate/bounce on card hover */}
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#6366F1]/20 to-[#22D3EE]/20 text-accent-secondary transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-xl font-bold text-text-primary">
+                      {group.category}
+                    </h3>
+                    <p className="text-xs text-text-muted">{group.description}</p>
+                  </div>
+                </div>
 
-                <div className="flex flex-wrap gap-2.5">
-                  {group.items.map((skill, skillIdx) => (
-                    <motion.span
-                      key={skill.name}
-                      variants={chipVariants}
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true }}
-                      custom={skillIdx}
-                      className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-text-primary transition-all duration-200 hover:border-accent/50 hover:bg-accent/10 hover:text-accent hover:shadow-[0_0_16px_rgba(0,229,255,0.18)]"
-                    >
-                      {skill.name}
-                    </motion.span>
+                {/* Animated Progress Bars */}
+                <div className="mt-6 space-y-4">
+                  {group.skills.map((skill, idx) => (
+                    <div key={skill.name}>
+                      <div className="mb-1.5 flex items-center justify-between text-sm">
+                        <span className="font-medium text-text-primary">
+                          {skill.name}
+                        </span>
+                        <span className="text-xs font-medium text-text-muted">
+                          {skill.level}%
+                        </span>
+                      </div>
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-bg-secondary">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${skill.level}%` }}
+                          viewport={{ once: true, amount: 0.4 }}
+                          transition={{
+                            duration: 0.7,
+                            delay: 0.1 + idx * 0.06,
+                            ease: "easeOut",
+                          }}
+                          className="h-full rounded-full bg-gradient-to-r from-[#6366F1] to-[#22D3EE]"
+                        />
+                      </div>
+                    </div>
                   ))}
                 </div>
-              </Card>
-            </motion.div>
-          ))}
+
+                {/* Hover-lift Skill Chips */}
+                <div className="mt-6 flex flex-wrap gap-2 pt-2">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={`${group.id}-chip-${skill.name}`}
+                      className="rounded-lg border border-border-subtle bg-bg-secondary/70 px-2.5 py-1 text-xs font-medium text-text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-primary/50 hover:text-text-primary"
+                    >
+                      {skill.name}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

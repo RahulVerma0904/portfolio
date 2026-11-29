@@ -1,35 +1,35 @@
 import type { Metadata } from "next";
-import { spaceGrotesk, inter, playfairDisplay } from "@/lib/fonts";
-import { GrainOverlay } from "@/components/ui/GrainOverlay";
+import { spaceGrotesk, inter } from "@/lib/fonts";
+import { portfolioData } from "@/data/portfolio";
 import "./globals.css";
 
+const { personal } = portfolioData;
+
 export const metadata: Metadata = {
-  title: "Rahul Verma | AI & Robotics Engineer",
+  title: `${personal.name} | ${personal.title}`,
   description:
-    "Portfolio of Rahul Verma — AI & Robotics Engineer specializing in machine learning, computer vision, autonomous systems, and intelligent robotics.",
+    "Personal portfolio of a final-year B.Tech Computer Science & Engineering student at BBD University, Lucknow, seeking a Full Stack Developer internship.",
   keywords: [
-    "AI Engineer",
-    "Robotics Engineer",
-    "Machine Learning",
-    "Computer Vision",
-    "Autonomous Systems",
-    "Portfolio",
+    "Full Stack Developer Intern",
+    "B.Tech CSE",
+    "BBD University",
+    "Lucknow",
+    "React",
+    "Node.js",
+    "Web Developer Portfolio",
   ],
-  authors: [{ name: "Rahul Verma" }],
-  creator: "Rahul Verma",
+  authors: [{ name: personal.name }],
   openGraph: {
     type: "website",
-    locale: "en_US",
-    title: "Rahul Verma | AI & Robotics Engineer",
-    description:
-      "Portfolio of Rahul Verma — AI & Robotics Engineer specializing in machine learning, computer vision, autonomous systems, and intelligent robotics.",
-    siteName: "Rahul Verma Portfolio",
+    locale: "en_IN",
+    title: `${personal.name} | ${personal.title}`,
+    description: personal.pitch,
+    siteName: `${personal.name} Portfolio`,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rahul Verma | AI & Robotics Engineer",
-    description:
-      "Portfolio of Rahul Verma — AI & Robotics Engineer specializing in machine learning, computer vision, autonomous systems, and intelligent robotics.",
+    title: `${personal.name} | ${personal.title}`,
+    description: personal.pitch,
   },
   robots: {
     index: true,
@@ -37,23 +37,20 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Rahul Verma",
-  jobTitle: "AI & Robotics Engineer",
-  description:
-    "AI & Robotics Engineer specializing in machine learning, computer vision, autonomous systems, and intelligent robotics.",
-  url: "https://abdallaelsiddig.com",
-  sameAs: [],
-  knowsAbout: [
-    "Artificial Intelligence",
-    "Robotics",
-    "Machine Learning",
-    "Computer Vision",
-    "Autonomous Systems",
-  ],
-};
+const themeInitScript = `
+  (function() {
+    try {
+      var saved = localStorage.getItem('portfolio-theme');
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {
+      document.documentElement.classList.add('dark');
+    }
+  })();
+`;
 
 export default function RootLayout({
   children,
@@ -63,18 +60,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${playfairDisplay.variable} dark`}
-      style={{ scrollBehavior: "smooth" }}
+      className={`${spaceGrotesk.variable} ${inter.variable} dark`}
       suppressHydrationWarning
     >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="bg-bg-primary text-text-primary font-body antialiased">
-        <GrainOverlay />
+      <body className="bg-bg-primary text-text-primary font-body antialiased selection:bg-accent-primary/30 selection:text-text-primary">
         {children}
       </body>
     </html>
