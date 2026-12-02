@@ -57,7 +57,7 @@ export const portfolioData = {
       "Final-year Computer Science & Engineering student at BBD University, Lucknow, building clean, responsive web applications and eager to contribute to a fast-paced engineering team.",
     statusBadge: "Open to Internships",
     location: "Lucknow, Uttar Pradesh, India",
-    resumeUrl: "#", // Add your PDF path in /public/resume.pdf when ready
+    resumeUrl: "/Rahul-Kumar-Verma-Resume.pdf",
     profileImage: "/profile.jpg",
     about: {
       paragraphs: [
