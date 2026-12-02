@@ -9,7 +9,7 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { GitHubIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { portfolioData } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RippleButton } from "@/components/ui/RippleButton";
@@ -99,6 +99,13 @@ export function Contact() {
       href: `tel:${contact.phone.replace(/\s+/g, "")}`,
       icon: Phone,
       external: false,
+    },
+    {
+      label: "WhatsApp",
+      value: `Message on WhatsApp (${contact.phone})`,
+      href: `https://wa.me/${contact.phone.replace(/\D/g, "")}`,
+      icon: WhatsAppIcon,
+      external: true,
     },
     {
       label: "Location",
