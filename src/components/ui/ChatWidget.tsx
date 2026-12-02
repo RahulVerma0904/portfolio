@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { MessageSquare, Send, Sparkles, X } from "lucide-react";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -18,7 +19,7 @@ interface ChatMessage {
 const INITIAL_MESSAGE: ChatMessage = {
   role: "assistant",
   content:
-    "Hi! I'm Rahul's AI assistant. Ask me anything about his work, skills, or experience.",
+    "Hi! I'm Rahul's AI assistant powered by Gemini. Ask me anything about his skills, education, projects, or how to contact him.",
 };
 
 export function ChatWidget() {
@@ -74,22 +75,29 @@ export function ChatWidget() {
           body: JSON.stringify({ messages: messagesToSend }),
         });
 
-        if (!res.ok) throw new Error("Failed to get a response");
+        const data = await res.json().catch(() => ({}));
 
-        const data = await res.json();
-        const assistantMessage: ChatMessage = {
-          role: "assistant",
-          content: data.message ?? data.content ?? "Sorry, I couldn't respond.",
-        };
+        if (!res.ok) {
+          throw new Error(data?.error || "Failed to get a response.");
+        }
 
-        setMessages((prev) => [...prev, assistantMessage]);
-      } catch {
-        setError("Something went wrong. Please try again.");
+        const content =
+          typeof data?.message === "string"
+            ? data.message
+            : data?.message?.content ?? data?.content ?? "Sorry, I couldn't respond.";
+
+        setMessages((prev) => [...prev, { role: "assistant", content }]);
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Something went wrong. Please try again."
+        );
       } finally {
         setIsLoading(false);
       }
     },
-    [messages, input],
+    [messages, input]
   );
 
   const handleSubmit = (e: FormEvent) => {
@@ -111,69 +119,55 @@ export function ChatWidget() {
 
   return (
     <>
-      {/* FAB */}
+      {/* Floating Chat Button */}
       <motion.button
+        type="button"
         onClick={() => setIsOpen((o) => !o)}
-        className="fixed bottom-6 right-6 z-[200] flex h-14 w-14 items-center justify-center rounded-full bg-accent text-black shadow-lg shadow-accent/25"
-        whileHover={{ scale: 1.1 }}
+        className="gradient-btn fixed bottom-6 right-6 z-50 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full text-white shadow-xl"
+        whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
-        aria-label={isOpen ? "Close chat" : "Open AI chat"}
+        aria-label={isOpen ? "Close AI chat" : "Open AI chat"}
       >
-        {/* Pulsing glow ring */}
-        <span className="absolute inset-0 animate-ping rounded-full bg-accent/20" />
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-        </svg>
+        <span className="absolute inset-0 animate-ping rounded-full bg-accent-secondary/25" />
+        {isOpen ? (
+          <X className="relative z-10 h-6 w-6" />
+        ) : (
+          <MessageSquare className="relative z-10 h-6 w-6" />
+        )}
       </motion.button>
 
       {/* Chat Panel */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed bottom-24 right-6 z-[200] flex w-[380px] flex-col overflow-hidden rounded-2xl border border-border-subtle bg-bg-card shadow-2xl shadow-black/40 backdrop-blur-md"
-            style={{ height: 500 }}
+            className="fixed bottom-24 right-4 z-50 flex h-[480px] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-border-subtle bg-bg-surface/95 shadow-2xl backdrop-blur-md sm:right-6 sm:w-[380px]"
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-border-subtle px-4 py-3">
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-2 rounded-full bg-accent" />
-                <h4 className="font-heading text-sm font-semibold text-text-primary">
-                  Ask my AI
-                </h4>
+            <div className="flex items-center justify-between border-b border-border-subtle bg-bg-secondary/70 px-4 py-3">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-primary/15 text-accent-secondary">
+                  <Sparkles className="h-4 w-4 text-accent-gold" />
+                </span>
+                <div>
+                  <h4 className="font-heading text-sm font-semibold text-text-primary">
+                    Ask Rahul&apos;s AI
+                  </h4>
+                  <p className="text-[11px] text-text-muted">
+                    Powered by Gemini
+                  </p>
+                </div>
               </div>
               <button
+                type="button"
                 onClick={() => setIsOpen(false)}
-                className="flex h-7 w-7 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-white/10 hover:text-text-primary"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-bg-primary hover:text-text-primary"
                 aria-label="Close chat"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
+                <X className="h-4 w-4" />
               </button>
             </div>
 
@@ -183,43 +177,49 @@ export function ChatWidget() {
                 {messages.map((msg, i) => (
                   <div
                     key={i}
-                    className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
+                    className={`flex ${
+                      msg.role === "user" ? "justify-end" : "justify-start"
+                    }`}
                   >
                     <div
-                      className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                      className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                         msg.role === "user"
-                          ? "rounded-br-md bg-accent text-black"
-                          : "rounded-bl-md border border-border-subtle bg-bg-card-hover text-text-primary"
+                          ? "rounded-br-md bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] text-white"
+                          : "rounded-bl-md border border-border-subtle bg-bg-secondary/80 text-text-primary"
                       }`}
                     >
                       {msg.content}
                     </div>
                   </div>
                 ))}
+
                 {isLoading && (
                   <div className="flex justify-start">
-                    <div className="rounded-2xl rounded-bl-md border border-border-subtle bg-bg-card-hover px-4 py-3">
-                      <div className="flex gap-1">
-                        <span className="h-2 w-2 animate-bounce rounded-full bg-text-secondary [animation-delay:0ms]" />
-                        <span className="h-2 w-2 animate-bounce rounded-full bg-text-secondary [animation-delay:150ms]" />
-                        <span className="h-2 w-2 animate-bounce rounded-full bg-text-secondary [animation-delay:300ms]" />
+                    <div className="rounded-2xl rounded-bl-md border border-border-subtle bg-bg-secondary/80 px-4 py-3">
+                      <div className="flex gap-1.5">
+                        <span className="h-2 w-2 animate-bounce rounded-full bg-accent-secondary [animation-delay:0ms]" />
+                        <span className="h-2 w-2 animate-bounce rounded-full bg-accent-secondary [animation-delay:150ms]" />
+                        <span className="h-2 w-2 animate-bounce rounded-full bg-accent-secondary [animation-delay:300ms]" />
                       </div>
                     </div>
                   </div>
                 )}
+
                 {error && (
                   <div className="flex justify-center">
-                    <div className="flex items-center gap-2 rounded-xl bg-red-500/10 px-3 py-2 text-xs text-red-400">
+                    <div className="flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-400">
                       <span>{error}</span>
                       <button
+                        type="button"
                         onClick={handleRetry}
-                        className="font-semibold underline hover:text-red-300"
+                        className="cursor-pointer font-semibold underline hover:text-rose-300"
                       >
                         Retry
                       </button>
                     </div>
                   </div>
                 )}
+
                 <div ref={messagesEndRef} />
               </div>
             </div>
@@ -227,7 +227,7 @@ export function ChatWidget() {
             {/* Input */}
             <form
               onSubmit={handleSubmit}
-              className="flex items-center gap-2 border-t border-border-subtle px-4 py-3"
+              className="flex items-center gap-2 border-t border-border-subtle bg-bg-secondary/40 px-4 py-3"
             >
               <input
                 ref={inputRef}
@@ -235,30 +235,17 @@ export function ChatWidget() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Type a message..."
-                className="flex-1 rounded-xl border border-border-subtle bg-bg-primary px-4 py-2.5 text-sm text-text-primary placeholder:text-text-secondary/50 focus:border-accent/50 focus:outline-none"
+                placeholder="Ask about skills, education, contact..."
+                className="flex-1 rounded-xl border border-border-subtle bg-bg-primary px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-accent-secondary focus:outline-none"
                 disabled={isLoading}
               />
               <button
                 type="submit"
                 disabled={isLoading || !input.trim()}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-black transition-opacity disabled:opacity-40"
+                className="gradient-btn flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl text-white disabled:cursor-not-allowed disabled:opacity-40"
                 aria-label="Send message"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <line x1="22" y1="2" x2="11" y2="13" />
-                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                </svg>
+                <Send className="h-4 w-4" />
               </button>
             </form>
           </motion.div>

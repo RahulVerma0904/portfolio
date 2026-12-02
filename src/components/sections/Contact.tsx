@@ -55,22 +55,22 @@ export function Contact() {
     setStatus("submitting");
 
     try {
-      if (contact.formspreeEndpoint) {
-        const res = await fetch(contact.formspreeEndpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({ name, email, message }),
-        });
+      const endpoint = contact.formspreeEndpoint || "/api/contact";
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({ name, email, message }),
+      });
 
-        if (!res.ok) {
-          throw new Error("Failed to send message. Please try again.");
-        }
-      } else {
-        // Demo mode when Formspree endpoint is not yet configured
-        await new Promise((resolve) => setTimeout(resolve, 600));
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(
+          data?.error || "Failed to send message. Please try again."
+        );
       }
 
       setStatus("success");
