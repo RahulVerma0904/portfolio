@@ -256,6 +256,7 @@ export function Contact() {
                   type="submit"
                   variant="primary"
                   className="w-full sm:w-auto"
+                  cursorLabel="Send Message"
                 >
                   <span>
                     {status === "submitting" ? "Sending..." : "Send Message"}
@@ -282,6 +283,7 @@ export function Contact() {
                   href={card.href}
                   target={card.external ? "_blank" : undefined}
                   rel={card.external ? "noopener noreferrer" : undefined}
+                  data-cursor-label={card.cursorLabel}
                   className="portfolio-card group flex items-center gap-4 p-4"
                 >
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--accent-primary)]/20 to-[var(--accent-secondary)]/20 text-accent-secondary transition-transform duration-200 group-hover:scale-110">

@@ -123,6 +123,7 @@ export function ChatWidget() {
       <motion.button
         type="button"
         onClick={() => setIsOpen((o) => !o)}
+        data-cursor-label={isOpen ? "Close Chat" : "Chat with AI"}
         className="gradient-btn fixed bottom-6 right-6 z-50 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full text-white shadow-xl"
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}

@@ -52,6 +52,7 @@ export function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
+            data-cursor-label="Scroll to Top"
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-border-subtle bg-bg-surface px-3.5 py-2 text-xs font-medium text-text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-primary/60 hover:text-text-primary"
           >
             Back to top
