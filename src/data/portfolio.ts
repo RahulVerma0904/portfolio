@@ -74,7 +74,7 @@ export const portfolioData = {
   },
 
   contact: {
-    email: "rahul.verma@example.com",
+    email: "itsrahulll009@gmail.com",
     phone: "+91 9598543661",
     location: "Lucknow, Uttar Pradesh, India",
     /**
@@ -84,7 +84,7 @@ export const portfolioData = {
     formspreeEndpoint: "",
     socials: {
       github: "https://github.com/RahulVerma0904",
-      linkedin: "[URL]", // Add your LinkedIn URL when ready
+      linkedin: "https://www.linkedin.com/in/rahulvermapy",
       instagram: "https://instagram.com/rahulverma_09",
     },
   },
