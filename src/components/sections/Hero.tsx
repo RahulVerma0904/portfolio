@@ -145,7 +145,7 @@ export function Hero() {
 
           <RippleButton
             href={personal.resumeUrl}
-            download
+            download="Rahul-Kumar-Verma-Resume.pdf"
             variant="secondary"
             ariaLabel="Download Resume PDF"
             cursorLabel="See Resume"

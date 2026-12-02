@@ -11,7 +11,7 @@ interface Ripple {
 interface RippleButtonProps {
   children: ReactNode;
   href?: string;
-  download?: boolean;
+  download?: boolean | string;
   target?: string;
   rel?: string;
   onClick?: () => void;
