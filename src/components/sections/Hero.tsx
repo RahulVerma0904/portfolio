@@ -138,7 +138,7 @@ export function Hero() {
           variants={itemVariants}
           className="mt-8 flex flex-wrap items-center gap-4"
         >
-          <RippleButton href="#contact" variant="primary">
+          <RippleButton href="#contact" variant="primary" cursorLabel="Let's Talk!">
             <span>Hire Me / Contact</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </RippleButton>
@@ -148,6 +148,7 @@ export function Hero() {
             download
             variant="secondary"
             ariaLabel="Download Resume PDF"
+            cursorLabel="See Resume"
           >
             <Download className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" />
             <span>Download Resume</span>

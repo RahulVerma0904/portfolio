@@ -38,6 +38,7 @@ export function Skills() {
                   ease: "easeOut",
                 }}
                 className="portfolio-card group flex flex-col p-6"
+                data-cursor-label={`${group.category} Stack`}
               >
                 {/* Header with icon rotate/bounce on card hover */}
                 <div className="flex items-center gap-3.5">

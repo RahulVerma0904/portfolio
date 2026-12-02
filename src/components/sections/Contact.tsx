@@ -92,6 +92,7 @@ export function Contact() {
       href: `mailto:${contact.email}`,
       icon: Mail,
       external: false,
+      cursorLabel: "Send an Email",
     },
     {
       label: "Phone",
@@ -99,6 +100,7 @@ export function Contact() {
       href: `tel:${contact.phone.replace(/\s+/g, "")}`,
       icon: Phone,
       external: false,
+      cursorLabel: "Call Rahul",
     },
     {
       label: "WhatsApp",
@@ -106,6 +108,7 @@ export function Contact() {
       href: `https://wa.me/${contact.phone.replace(/\D/g, "")}`,
       icon: WhatsAppIcon,
       external: true,
+      cursorLabel: "Chat on WhatsApp",
     },
     {
       label: "Location",
@@ -113,6 +116,7 @@ export function Contact() {
       href: "https://maps.google.com/?q=Lucknow,Uttar+Pradesh,India",
       icon: MapPin,
       external: true,
+      cursorLabel: "View on Map",
     },
     {
       label: "GitHub",
@@ -120,6 +124,7 @@ export function Contact() {
       href: contact.socials.github,
       icon: GitHubIcon,
       external: true,
+      cursorLabel: "Open GitHub",
     },
     {
       label: "LinkedIn",
@@ -127,6 +132,7 @@ export function Contact() {
       href: contact.socials.linkedin,
       icon: LinkedInIcon,
       external: true,
+      cursorLabel: "Open LinkedIn",
     },
     {
       label: "Instagram",
@@ -134,6 +140,7 @@ export function Contact() {
       href: contact.socials.instagram,
       icon: InstagramIcon,
       external: true,
+      cursorLabel: "Open Instagram",
     },
   ];
 

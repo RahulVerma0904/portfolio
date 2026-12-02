@@ -56,7 +56,7 @@ export function Education() {
                 </div>
 
                 {/* Timeline Card */}
-                <div className="portfolio-card p-6">
+                <div className="portfolio-card p-6" data-cursor-label="Academic Journey">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <h3 className="font-heading text-xl font-bold text-text-primary">

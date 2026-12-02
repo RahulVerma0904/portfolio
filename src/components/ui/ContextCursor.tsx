@@ -95,13 +95,25 @@ export function ContextCursor() {
         y: springY,
       }}
     >
-      {/* Pointer Icon */}
-      <div className="flex h-5 w-5 -translate-x-1 -translate-y-1 items-center justify-center rounded-full border border-accent-secondary bg-bg-primary/90 shadow-[0_0_12px_var(--accent-glow)]">
-        <span className="h-2 w-2 rounded-full bg-accent-gold" />
-      </div>
+      {/* Crisp Custom Pointer Arrow Icon (replaces native cursor) */}
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        className="-translate-x-[2px] -translate-y-[2px] drop-shadow-[0_2px_8px_rgba(45,212,191,0.45)]"
+      >
+        <path
+          d="M4 3L20 11L12.5 13.5L10 21L4 3Z"
+          fill="var(--accent-secondary)"
+          stroke="var(--bg-primary)"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+      </svg>
 
-      {/* Curved Bubble Box coming out from the icon */}
-      <div className="ml-1.5 mt-2.5 flex items-center gap-1.5 whitespace-nowrap rounded-2xl rounded-tl-sm border border-accent-secondary/50 bg-bg-surface/95 px-3 py-1.5 text-xs font-semibold tracking-wide text-text-primary shadow-lg backdrop-blur-md">
+      {/* Curved Bubble Box coming out from the pointer */}
+      <div className="ml-1 mt-3 flex items-center gap-1.5 whitespace-nowrap rounded-2xl rounded-tl-sm border border-accent-secondary/50 bg-bg-surface/95 px-3 py-1.5 text-xs font-semibold tracking-wide text-text-primary shadow-lg backdrop-blur-md">
         <Sparkles className="h-3 w-3 shrink-0 text-accent-gold" />
         <AnimatePresence mode="wait">
           <motion.span

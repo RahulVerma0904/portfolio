@@ -31,7 +31,7 @@ export function About() {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="flex justify-center lg:col-span-5"
           >
-            <div className="relative">
+            <div className="relative" data-cursor-label="That's Rahul!">
               <div
                 aria-hidden="true"
                 className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-[var(--accent-primary)] to-[var(--accent-secondary)] opacity-55 blur-lg"
@@ -83,6 +83,7 @@ export function About() {
                 return (
                   <div
                     key={fact.label}
+                    data-cursor-label={fact.label}
                     className="portfolio-card flex items-start gap-3.5 p-4"
                   >
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--accent-primary)]/20 to-[var(--accent-secondary)]/20 text-accent-gold">

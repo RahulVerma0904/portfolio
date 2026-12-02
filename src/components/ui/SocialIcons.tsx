@@ -47,6 +47,7 @@ export function SocialIcons({ size = "md" }: SocialIconsProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={item.name}
+            data-cursor-label={`Open ${item.name}`}
             className={`group relative flex ${boxClass} items-center justify-center rounded-xl border border-border-subtle bg-bg-surface text-text-muted transition-all duration-200 hover:scale-110 hover:border-accent-primary/60 hover:text-accent-secondary`}
           >
             <Icon className={iconClass} />

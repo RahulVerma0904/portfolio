@@ -19,6 +19,7 @@ interface RippleButtonProps {
   variant?: "primary" | "secondary";
   className?: string;
   ariaLabel?: string;
+  cursorLabel?: string;
 }
 
 /**
@@ -36,6 +37,7 @@ export function RippleButton({
   variant = "primary",
   className = "",
   ariaLabel,
+  cursorLabel,
 }: RippleButtonProps) {
   const [ripples, setRipples] = useState<Ripple[]>([]);
 
@@ -82,6 +84,7 @@ export function RippleButton({
         target={target}
         rel={rel}
         aria-label={ariaLabel}
+        data-cursor-label={cursorLabel}
         onClick={(e) => {
           triggerRipple(e);
           onClick?.();
@@ -97,6 +100,7 @@ export function RippleButton({
     <button
       type={type}
       aria-label={ariaLabel}
+      data-cursor-label={cursorLabel}
       onClick={(e) => {
         triggerRipple(e);
         onClick?.();
